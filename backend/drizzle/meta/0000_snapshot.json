@@ -1,5 +1,5 @@
 {
-  "id": "aab95d3f-4f68-4773-bef1-2ace86a75075",
+  "id": "5920519c-9bc4-4a43-9ada-8b140563f5cb",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -50,7 +50,7 @@
           "name": "column_id",
           "type": "integer",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "title": {
           "name": "title",
@@ -58,8 +58,8 @@
           "primaryKey": false,
           "notNull": true
         },
-        "position": {
-          "name": "position",
+        "index": {
+          "name": "index",
           "type": "integer",
           "primaryKey": false,
           "notNull": true
@@ -108,7 +108,7 @@
           "name": "board_id",
           "type": "integer",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "title": {
           "name": "title",
@@ -116,8 +116,8 @@
           "primaryKey": false,
           "notNull": true
         },
-        "position": {
-          "name": "position",
+        "index": {
+          "name": "index",
           "type": "integer",
           "primaryKey": false,
           "notNull": true

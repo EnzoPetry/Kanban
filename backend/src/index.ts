@@ -10,16 +10,20 @@ import {
   createColumn,
   updateColumn,
   deleteColumn,
-  getCardsByColumn,
+  getCardsByBoard,
   createCard,
   updateCard,
-  moveCard,
+  moveCardToColumn,
+  // moveCard,
+  reorderCard,
   deleteCard,
 } from "./db/queries";
+import cors from "cors";
 
 const app = express();
 const port = 3000;
 app.use(express.json());
+app.use(cors({ origin: "http://localhost:5173" }));
 
 app.get("/boards", async (req, res) => {
   const result = await getBoards();
@@ -55,11 +59,7 @@ app.get("/boards/:boardId/columns", async (req, res) => {
 
 app.post("/boards/:boardId/columns", async (req, res) => {
   const { title, position } = req.body;
-  const [column] = await createColumn(
-    Number(req.params.boardId),
-    title,
-    position,
-  );
+  const [column] = await createColumn(Number(req.params.boardId), title);
   res.status(201).json(column);
 });
 
@@ -74,30 +74,36 @@ app.delete("/columns/:columnId", async (req, res) => {
   res.status(204).send();
 });
 
-app.get("/columns/:columnId/cards", async (req, res) => {
-  const result = await getCardsByColumn(Number(req.params.columnId));
+app.get("/board/:boardId/cards", async (req, res) => {
+  const result = await getCardsByBoard(Number(req.params.boardId));
   res.json(result);
 });
 
 app.post("/columns/:columnId/cards", async (req, res) => {
-  const { title, position } = req.body;
-  const [card] = await createCard(Number(req.params.columnId), title, position);
+  const { title } = req.body;
+  const [card] = await createCard(Number(req.params.columnId), title);
   res.status(201).json(card);
 });
 
-app.put("/cards/:id", async (req, res) => {
-  const { title, position } = req.body;
-  const [card] = await updateCard(Number(req.params.id), {
-    title,
-    position,
-  });
-  res.json(card);
+// app.put("/cards/:id", async (req, res) => {
+//   const { title, position } = req.body;
+//   const [card] = await updateCard(Number(req.params.id), {
+//     title,
+//     position,
+//   });
+//   res.json(card);
+// });
+
+app.patch("/cards/:id/reorder", async (req, res) => {
+  const { position } = req.body;
+  await reorderCard(Number(req.params.id), position);
+  res.status(204).send();
 });
 
-app.patch("/cards/:id", async (req, res) => {
+app.patch("/cards/:id/move", async (req, res) => {
   const { columnId, position } = req.body;
-  const [card] = await moveCard(Number(req.params.id), columnId, position);
-  res.json(card);
+  await moveCardToColumn(Number(req.params.id), columnId, position);
+  res.status(204).send();
 });
 
 app.delete("/cards/:id", async (req, res) => {

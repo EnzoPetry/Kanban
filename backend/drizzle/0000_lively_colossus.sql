@@ -6,17 +6,17 @@ CREATE TABLE "board" (
 --> statement-breakpoint
 CREATE TABLE "cards" (
 	"id" serial PRIMARY KEY NOT NULL,
-	"column_id" integer,
+	"column_id" integer NOT NULL,
 	"title" varchar(255) NOT NULL,
-	"position" integer NOT NULL,
+	"index" integer NOT NULL,
 	"updated_at" timestamp DEFAULT now()
 );
 --> statement-breakpoint
 CREATE TABLE "columns" (
 	"id" serial PRIMARY KEY NOT NULL,
-	"board_id" integer,
+	"board_id" integer NOT NULL,
 	"title" varchar(100) NOT NULL,
-	"position" integer NOT NULL
+	"index" integer NOT NULL
 );
 --> statement-breakpoint
 ALTER TABLE "cards" ADD CONSTRAINT "cards_column_id_columns_id_fk" FOREIGN KEY ("column_id") REFERENCES "public"."columns"("id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint

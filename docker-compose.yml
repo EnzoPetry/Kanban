@@ -1,7 +1,18 @@
 services:
-  app:
-    container_name: kanban
-    build: .
+  front:
+    container_name: kanban-front
+    build: ./frontend
+    restart: always
+    depends_on:
+      - api
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+
+  api:
+    container_name: kanban-api
+    build: ./backend
     restart: always
     depends_on:
       - db
@@ -9,8 +20,9 @@ services:
       - "3000:3000"
     command: bun --watch src/index.ts
     volumes:
-      - .:/app
+      - ./backend:/app
   db:
+    container_name: kanban-db
     image: postgres:17
     restart: always
     environment:
